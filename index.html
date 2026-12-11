@@ -1,0 +1,853 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tanishk Verma | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 400vh;
+      position: relative;
+      background-color: #555B53;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 1. Permanently Fixed Background Canvas: Never moves or leaves a gap */
+    .canvas-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background-color: #555B53;
+    }
+
+    canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+      background-color: #555B53;
+      position: relative;
+      z-index: 0;
+    }
+
+    /* Top Navigation Bar: Positioned at Top-Right with Light Frosted Glass Capsule */
+    .navbar {
+      position: fixed;
+      top: 1.35rem !important;
+      right: 2rem !important;
+      left: auto;
+      transform: none;
+      width: auto;
+      margin: 0;
+      z-index: 30;
+      pointer-events: auto;
+    }
+
+    .nav-links {
+      display: flex !important;
+      align-items: center !important;
+      gap: 1.45rem !important;
+      list-style: none;
+      margin: 0;
+      padding: 0.72rem 1.65rem !important;
+      border-radius: 999px !important;
+      background: rgba(14, 17, 15, 0.18);
+      backdrop-filter: blur(16px) saturate(130%);
+      -webkit-backdrop-filter: blur(16px) saturate(130%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+    }
+
+    .nav-link {
+      color: #F6F0D8;
+      font-size: 0.88rem !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.08em !important;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.22s ease, opacity 0.2s ease;
+      user-select: none;
+      white-space: nowrap !important;
+      position: relative;
+    }
+
+    .nav-link:hover {
+      opacity: 0.85;
+    }
+
+    .nav-link.active {
+      color: #E1937D;
+    }
+
+    /* 100vh Hero Section Directly Over Fixed Background */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      z-index: 10;
+      background: transparent !important;
+      pointer-events: none;
+    }
+
+    /* Left-Side Stacked Name Block */
+    .hero-left {
+      position: absolute;
+      left: 5.5vw;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 20;
+      pointer-events: none;
+      text-align: left;
+      user-select: none;
+    }
+
+    .intro-line {
+      display: block;
+      color: #E1937D;
+      font-size: clamp(1.2rem, 1.7vw, 1.75rem);
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+      letter-spacing: -0.01em;
+    }
+
+    .name-line {
+      display: block;
+      color: #B8D4E3;
+      font-size: clamp(2.8rem, 4.4vw, 4.6rem);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      text-shadow: 0 2px 14px rgba(18, 22, 18, 0.55);
+    }
+
+    /* Right-Side Stacked Role Title Block */
+    .hero-right {
+      position: absolute;
+      right: 5.5vw;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 20;
+      pointer-events: none;
+      text-align: left;
+      max-width: 28vw;
+      user-select: none;
+    }
+
+    .role-top {
+      display: block;
+      color: #B8D4E3;
+      font-size: clamp(1.8rem, 2.8vw, 2.9rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      text-shadow: 0 2px 14px rgba(18, 22, 18, 0.55);
+    }
+
+    .role-bottom {
+      display: block;
+      color: #F6F0D8;
+      font-size: clamp(2.2rem, 3.4vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin-top: 0.25rem;
+      text-shadow: 0 2px 14px rgba(20, 24, 20, 0.45);
+    }
+
+    /* Skills interactive card transition */
+    .skill-card {
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.22s ease;
+      cursor: pointer;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(246, 240, 216, 0.65) !important;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36) !important;
+    }
+
+    /* Certificates interactive card transition & flex sizing */
+    .cert-card {
+      flex: 0 1 415px !important;
+      max-width: 430px !important;
+      min-height: 270px !important;
+      background: rgba(14, 17, 15, 0.58);
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      border: 1px solid rgba(246, 240, 216, 0.32);
+      border-radius: 22px;
+      padding: 1.75rem 1.9rem !important;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+      cursor: default;
+    }
+
+    .cert-card:hover,
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(246, 240, 216, 0.65) !important;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.4) !important;
+    }
+
+    .project-card {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+      cursor: default;
+    }
+
+    .cert-link:hover {
+      opacity: 0.8;
+      text-decoration: underline !important;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        top: 10px !important;
+        right: 8px !important;
+      }
+      .nav-links {
+        gap: 6px !important;
+        padding: 4px 10px !important;
+      }
+      .nav-link {
+        font-size: 9px !important;
+      }
+      .hero-left {
+        top: 24%;
+        transform: translateY(0);
+      }
+      .hero-right {
+        top: auto;
+        bottom: 8%;
+        transform: translateY(0);
+        max-width: 80vw;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. Permanently Fixed Background Canvas: Never moves or leaves a gap -->
+  <div class="canvas-container">
+    <canvas id="canvas"></canvas>
+  </div>
+
+  <!-- Top Navigation Bar: Right Aligned -->
+  <header class="navbar">
+    <ul class="nav-links">
+      <li><a href="#home" class="nav-link active">HOME</a></li>
+      <li><a href="#about" class="nav-link">ABOUT</a></li>
+      <li><a href="#skills" class="nav-link">SKILLS</a></li>
+      <li><a href="#certifications" class="nav-link">CERTIFICATIONS</a></li>
+      <li><a href="#projects" class="nav-link">PROJECTS</a></li>
+      <li><a href="#contact" class="nav-link">GET IN TOUCH</a></li>
+    </ul>
+  </header>
+
+  <!-- 100vh Hero Content Layer Directly Over Fixed Background -->
+  <section class="hero-section" id="home" style="position: relative; z-index: 10; background: transparent !important;">
+    <!-- Left-Aligned Stacked Name Block -->
+    <div class="hero-left">
+      <span class="intro-line">Hi I am</span>
+      <span class="name-line">Tanishk</span>
+      <span class="name-line">Verma</span>
+    </div>
+
+    <!-- Right-Side Stacked Role Title Block -->
+    <div class="hero-right">
+      <span class="role-top">Data Analytics &<br>Business</span>
+      <span class="role-bottom">Intelligence</span>
+    </div>
+  </section>
+
+  <!-- Transparent About & Skills Section (Same 209-Frame Background Scroll Animation) -->
+  <section id="about" style="position: relative; z-index: 10; min-height: 100vh; padding: 5.5rem 4vw 4.5rem 4vw; scroll-margin-top: 5.5rem !important; background: transparent !important; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+    
+    <!-- About Card (Bubble-Like Transparent Frosted Rounded Rectangle) -->
+    <div class="about-card" style="max-width: 880px; width: 90%; background: rgba(14, 17, 15, 0.58); backdrop-filter: blur(18px) saturate(135%); -webkit-backdrop-filter: blur(18px) saturate(135%); border: 1px solid rgba(246, 240, 216, 0.32); border-radius: 32px; padding: 2.35rem 2.9rem; margin: 0 auto 2.2rem auto; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28);">
+      <p style="color: #F6F0D8; font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-size: 1.24rem; font-weight: 400; line-height: 1.65; text-shadow: 0 1px 10px rgba(18, 22, 18, 0.5); margin: 0;">
+        Hey there, I'm Tanishk Verma — a Data Analyst and Business Intelligence specialist. I bridge the gap between raw, messy datasets and executive clarity. I don't just build static spreadsheets; I architect automated pipelines and dashboards designed to drive smarter business decisions.
+      </p>
+    </div>
+
+    <!-- Skills Subsection Below About -->
+    <div id="skills" style="position: relative; z-index: 10; max-width: 920px; width: 100%; display: flex; flex-direction: column; align-items: center; margin-top: 3.5rem; scroll-margin-top: 8.5rem !important; background: transparent !important;">
+      
+      <!-- Compact Bubble-Like Frosted Pill Heading -->
+      <div style="background: rgba(14, 17, 15, 0.58); backdrop-filter: blur(18px) saturate(135%); -webkit-backdrop-filter: blur(18px) saturate(135%); border: 1px solid rgba(246, 240, 216, 0.32); border-radius: 999px; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28); padding: 0.55rem 2.1rem; color: #B8D4E3; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.14em; margin-bottom: 1.85rem; text-transform: uppercase;">
+        Skills
+      </div>
+
+      <!-- Skills Grid with Individual Bubble-Like Glass Rectangles and Icons -->
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.35rem; max-width: 920px; width: 100%; margin: 0 auto;">
+
+        <!-- 1. Excel -->
+        <a href="https://www.microsoft.com/en-us/microsoft-365/excel" target="_blank" rel="noopener noreferrer" class="skill-card" style="background: rgba(14, 17, 15, 0.58); backdrop-filter: blur(18px) saturate(135%); -webkit-backdrop-filter: blur(18px) saturate(135%); border: 1px solid rgba(246, 240, 216, 0.32); border-radius: 24px; padding: 1.25rem 0.9rem; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28); width: 132px; height: 124px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.72rem; text-decoration: none; color: #F6F0D8; cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease;">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3" stroke="#B8D4E3" stroke-width="1.8"/>
+            <line x1="3" y1="9" x2="21" y2="9" stroke="#E1937D" stroke-width="1.8"/>
+            <line x1="9" y1="3" x2="9" y2="21" stroke="#B8D4E3" stroke-width="1.8"/>
+            <line x1="15" y1="9" x2="15" y2="21" stroke="#B8D4E3" stroke-width="1.8"/>
+            <line x1="3" y1="15" x2="21" y2="15" stroke="#B8D4E3" stroke-width="1.8"/>
+          </svg>
+          <span style="color: #F6F0D8; font-size: 0.98rem; font-weight: 500;">Excel</span>
+        </a>
+
+        <!-- 2. Statistics -->
+        <a href="https://docs.scipy.org/doc/scipy/reference/stats.html" target="_blank" rel="noopener noreferrer" class="skill-card" style="background: rgba(14, 17, 15, 0.58); backdrop-filter: blur(18px) saturate(135%); -webkit-backdrop-filter: blur(18px) saturate(135%); border: 1px solid rgba(246, 240, 216, 0.32); border-radius: 24px; padding: 1.25rem 0.9rem; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28); width: 132px; height: 124px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.72rem; text-decoration: none; color: #F6F0D8; cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease;">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18" stroke="#B8D4E3" stroke-width="1.8"/>
+            <path d="M7 16c2-4 3-7 5-7s3 5 5 1 4-6 4-6" stroke="#E1937D" stroke-width="2"/>
+            <circle cx="12" cy="9" r="1.5" fill="#F6F0D8"/>
+            <circle cx="17" cy="10" r="1.5" fill="#F6F0D8"/>
+            <circle cx="7" cy="16" r="1.5" fill="#F6F0D8"/>
+          </svg>
+          <span style="color: #F6F0D8; font-size: 0.98rem; font-weight: 500;">Statistics</span>
+        </a>
+
+        <!-- 3. Power BI -->
+        <a href="https://www.microsoft.com/en-us/power-platform/products/power-bi" target="_blank" rel="noopener noreferrer" class="skill-card" style="background: rgba(14, 17, 15, 0.58); backdrop-filter: blur(18px) saturate(135%); -webkit-backdrop-filter: blur(18px) saturate(135%); border: 1px solid rgba(246, 240, 216, 0.32); border-radius: 24px; padding: 1.25rem 0.9rem; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28); width: 132px; height: 124px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.72rem; text-decoration: none; color: #F6F0D8; cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease;">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="14" width="4" height="7" rx="1" fill="#B8D4E3" fill-opacity="0.3" stroke="#B8D4E3" stroke-width="1.8"/>
+            <rect x="10" y="9" width="4" height="12" rx="1" fill="#E1937D" fill-opacity="0.3" stroke="#E1937D" stroke-width="1.8"/>
+            <rect x="17" y="4" width="4" height="17" rx="1" fill="#F6F0D8" fill-opacity="0.3" stroke="#F6F0D8" stroke-width="1.8"/>
+          </svg>
+          <span style="color: #F6F0D8; font-size: 0.98rem; font-weight: 500;">Power BI</span>
+        </a>
+
+        <!-- 4. SSMS -->
+        <a href="https://learn.microsoft.com/en-us/sql/ssms/sql-server-management-studio-ssms" target="_blank" rel="noopener noreferrer" class="skill-card" style="background: rgba(14, 17, 15, 0.58); backdrop-filter: blur(18px) saturate(135%); -webkit-backdrop-filter: blur(18px) saturate(135%); border: 1px solid rgba(246, 240, 216, 0.32); border-radius: 24px; padding: 1.25rem 0.9rem; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28); width: 132px; height: 124px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.72rem; text-decoration: none; color: #F6F0D8; cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease;">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="5" rx="8" ry="3" stroke="#B8D4E3" stroke-width="1.8"/>
+            <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5" stroke="#B8D4E3" stroke-width="1.8"/>
+            <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" stroke="#E1937D" stroke-width="1.8"/>
+            <polyline points="10 12 12 14 15 11" stroke="#F6F0D8" stroke-width="1.8"/>
+          </svg>
+          <span style="color: #F6F0D8; font-size: 0.98rem; font-weight: 500;">SSMS</span>
+        </a>
+
+        <!-- 5. MySQL -->
+        <a href="https://www.mysql.com/" target="_blank" rel="noopener noreferrer" class="skill-card" style="background: rgba(14, 17, 15, 0.58); backdrop-filter: blur(18px) saturate(135%); -webkit-backdrop-filter: blur(18px) saturate(135%); border: 1px solid rgba(246, 240, 216, 0.32); border-radius: 24px; padding: 1.25rem 0.9rem; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28); width: 132px; height: 124px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.72rem; text-decoration: none; color: #F6F0D8; cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease;">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="6" rx="8" ry="3" stroke="#B8D4E3" stroke-width="1.8"/>
+            <path d="M4 6v8c0 1.66 3.58 3 8 3s8-1.34 8-3V6" stroke="#B8D4E3" stroke-width="1.8"/>
+            <path d="M12 17c3 0 6.5-1.5 7.5-4 1 3-1 6-5 6.5" stroke="#E1937D" stroke-width="2"/>
+            <circle cx="16" cy="10" r="1.2" fill="#F6F0D8"/>
+          </svg>
+          <span style="color: #F6F0D8; font-size: 0.98rem; font-weight: 500;">MySQL</span>
+        </a>
+
+        <!-- 6. Python -->
+        <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer" class="skill-card" style="background: rgba(14, 17, 15, 0.58); backdrop-filter: blur(18px) saturate(135%); -webkit-backdrop-filter: blur(18px) saturate(135%); border: 1px solid rgba(246, 240, 216, 0.32); border-radius: 24px; padding: 1.25rem 0.9rem; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28); width: 132px; height: 124px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.72rem; text-decoration: none; color: #F6F0D8; cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease;">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2c-3.5 0-5 1.5-5 4v2h5v1H5c-2.5 0-4 1.5-4 5s1.5 5 4 5h2v-2.5c0-2 1.5-3.5 3.5-3.5h5c1.5 0 2.5-1 2.5-2.5V6c0-2.5-1.5-4-5-4z" stroke="#B8D4E3" stroke-width="1.8"/>
+            <circle cx="9" cy="5" r="1" fill="#F6F0D8"/>
+            <path d="M12 22c3.5 0 5-1.5 5-4v-2h-5v-1h7c2.5 0 4-1.5 4-5s-1.5-5-4-5h-2v2.5c0 2-1.5 3.5-3.5 3.5h-5c-1.5 0-2.5 1-2.5 2.5V18c0 2.5 1.5 4 5 4z" stroke="#E1937D" stroke-width="1.8"/>
+            <circle cx="15" cy="19" r="1" fill="#F6F0D8"/>
+          </svg>
+          <span style="color: #F6F0D8; font-size: 0.98rem; font-weight: 500;">Python</span>
+        </a>
+
+        <!-- 7. Snowflake -->
+        <a href="https://www.snowflake.com/" target="_blank" rel="noopener noreferrer" class="skill-card" style="background: rgba(14, 17, 15, 0.58); backdrop-filter: blur(18px) saturate(135%); -webkit-backdrop-filter: blur(18px) saturate(135%); border: 1px solid rgba(246, 240, 216, 0.32); border-radius: 24px; padding: 1.25rem 0.9rem; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28); width: 132px; height: 124px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.72rem; text-decoration: none; color: #F6F0D8; cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease;">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="2" x2="12" y2="22" stroke="#B8D4E3" stroke-width="1.8"/>
+            <line x1="3.34" y1="7" x2="20.66" y2="17" stroke="#B8D4E3" stroke-width="1.8"/>
+            <line x1="3.34" y1="17" x2="20.66" y2="7" stroke="#B8D4E3" stroke-width="1.8"/>
+            <polyline points="10 4 12 2 14 4" stroke="#E1937D" stroke-width="1.8"/>
+            <polyline points="10 20 12 22 14 20" stroke="#E1937D" stroke-width="1.8"/>
+            <polyline points="4.5 9 3.34 7 5.5 5.5" stroke="#E1937D" stroke-width="1.8"/>
+            <polyline points="18.5 18.5 20.66 17 19.5 15" stroke="#E1937D" stroke-width="1.8"/>
+            <polyline points="4.5 15 3.34 17 5.5 18.5" stroke="#E1937D" stroke-width="1.8"/>
+            <polyline points="18.5 5.5 20.66 7 19.5 9" stroke="#E1937D" stroke-width="1.8"/>
+            <circle cx="12" cy="12" r="2" fill="#F6F0D8"/>
+          </svg>
+          <span style="color: #F6F0D8; font-size: 0.98rem; font-weight: 500;">Snowflake</span>
+        </a>
+
+        <!-- 8. Tableau -->
+        <a href="https://www.tableau.com/" target="_blank" rel="noopener noreferrer" class="skill-card" style="background: rgba(14, 17, 15, 0.58); backdrop-filter: blur(18px) saturate(135%); -webkit-backdrop-filter: blur(18px) saturate(135%); border: 1px solid rgba(246, 240, 216, 0.32); border-radius: 24px; padding: 1.25rem 0.9rem; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28); width: 132px; height: 124px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.72rem; text-decoration: none; color: #F6F0D8; cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease;">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="2" x2="12" y2="22" stroke="#E1937D" stroke-width="2"/>
+            <line x1="2" y1="12" x2="22" y2="12" stroke="#E1937D" stroke-width="2"/>
+            <line x1="6.5" y1="6.5" x2="17.5" y2="17.5" stroke="#B8D4E3" stroke-width="1.5"/>
+            <line x1="6.5" y1="17.5" x2="17.5" y2="6.5" stroke="#B8D4E3" stroke-width="1.5"/>
+            <circle cx="12" cy="6" r="1.5" fill="#F6F0D8"/>
+            <circle cx="12" cy="18" r="1.5" fill="#F6F0D8"/>
+            <circle cx="6" cy="12" r="1.5" fill="#F6F0D8"/>
+            <circle cx="18" cy="12" r="1.5" fill="#F6F0D8"/>
+            <circle cx="12" cy="12" r="2" fill="#E1937D"/>
+          </svg>
+          <span style="color: #F6F0D8; font-size: 0.98rem; font-weight: 500;">Tableau</span>
+        </a>
+
+        <!-- 9. ETL -->
+        <a href="https://www.fivetran.com/" target="_blank" rel="noopener noreferrer" class="skill-card" style="background: rgba(14, 17, 15, 0.58); backdrop-filter: blur(18px) saturate(135%); -webkit-backdrop-filter: blur(18px) saturate(135%); border: 1px solid rgba(246, 240, 216, 0.32); border-radius: 24px; padding: 1.25rem 0.9rem; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28); width: 132px; height: 124px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.72rem; text-decoration: none; color: #F6F0D8; cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease;">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="5" height="5" rx="1.5" stroke="#B8D4E3" stroke-width="1.8"/>
+            <rect x="2" y="15" width="5" height="5" rx="1.5" stroke="#B8D4E3" stroke-width="1.8"/>
+            <circle cx="12" cy="12" r="3" stroke="#E1937D" stroke-width="2"/>
+            <path d="M7 6.5h2.5a2.5 2.5 0 0 1 2.5 2.5v0" stroke="#B8D4E3" stroke-width="1.8"/>
+            <path d="M7 17.5h2.5a2.5 2.5 0 0 0 2.5-2.5v0" stroke="#B8D4E3" stroke-width="1.8"/>
+            <path d="M15 12h4m0 0l-2-2m2 2l-2 2" stroke="#F6F0D8" stroke-width="2"/>
+            <rect x="19" y="9.5" width="3" height="5" rx="1" fill="#F6F0D8"/>
+          </svg>
+          <span style="color: #F6F0D8; font-size: 0.98rem; font-weight: 500;">ETL</span>
+        </a>
+
+        <!-- 10. ML -->
+        <a href="https://scikit-learn.org/stable/" target="_blank" rel="noopener noreferrer" class="skill-card" style="background: rgba(14, 17, 15, 0.58); backdrop-filter: blur(18px) saturate(135%); -webkit-backdrop-filter: blur(18px) saturate(135%); border: 1px solid rgba(246, 240, 216, 0.32); border-radius: 24px; padding: 1.25rem 0.9rem; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28); width: 132px; height: 124px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.72rem; text-decoration: none; color: #F6F0D8; cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease;">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F6F0D8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="6" y1="6" x2="12" y2="9"/>
+            <line x1="6" y1="12" x2="12" y2="9"/>
+            <line x1="6" y1="12" x2="12" y2="15"/>
+            <line x1="6" y1="18" x2="12" y2="15"/>
+            <line x1="6" y1="6" x2="12" y2="15"/>
+            <line x1="6" y1="18" x2="12" y2="9"/>
+            <line x1="12" y1="9" x2="18" y2="12"/>
+            <line x1="12" y1="15" x2="18" y2="12"/>
+            <circle cx="5" cy="6" r="1.6" fill="#F6F0D8"/>
+            <circle cx="5" cy="12" r="1.6" fill="#F6F0D8"/>
+            <circle cx="5" cy="18" r="1.6" fill="#F6F0D8"/>
+            <circle cx="12" cy="9" r="1.8" fill="#F6F0D8"/>
+            <circle cx="12" cy="15" r="1.8" fill="#F6F0D8"/>
+            <circle cx="19" cy="12" r="2" fill="#F6F0D8"/>
+          </svg>
+          <span style="color: #F6F0D8; font-size: 0.98rem; font-weight: 500;">ML</span>
+        </a>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Darker Smoky Frosted Certifications Section (Same 209-Frame Background Scroll Animation) -->
+  <section id="certifications" style="position: relative; z-index: 10; min-height: 100vh; padding: 4.5rem 2vw 5rem 2vw; background: transparent !important; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.8rem;">
+    
+    <!-- Compact Bubble-Like Frosted Pill Heading -->
+    <div style="background: rgba(14, 17, 15, 0.58); backdrop-filter: blur(18px) saturate(135%); -webkit-backdrop-filter: blur(18px) saturate(135%); border: 1px solid rgba(246, 240, 216, 0.32); border-radius: 999px; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28); padding: 0.45rem 1.6rem; color: #F6F0D8; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;">
+      Certifications
+    </div>
+
+    <!-- Responsive & Symmetrical 3x2 Grid Wrapper -->
+    <div id="certificates" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.75rem !important; max-width: 1360px !important; width: 95% !important; margin: 0 auto;">
+
+      <!-- Card 1 (Row 1, Left): Data Analysis with AI -->
+      <div class="cert-card" style="background: rgba(14, 17, 15, 0.58); backdrop-filter: blur(18px) saturate(135%); -webkit-backdrop-filter: blur(18px) saturate(135%); border: 1px solid rgba(246, 240, 216, 0.32); border-radius: 22px; padding: 1.75rem 1.9rem !important; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28); flex: 0 1 415px !important; max-width: 430px !important; min-height: 270px !important; display: flex; flex-direction: column; justify-content: space-between; gap: 1.1rem; text-align: left;">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem;">
+            <h3 style="color: #F6F0D8; font-size: 1.28rem !important; font-weight: 700; line-height: 1.35 !important; margin: 0;">Data Analysis with AI</h3>
+            <span style="color: #F6F0D8; font-size: 1.12rem !important; font-weight: 600; white-space: nowrap;">2026</span>
+          </div>
+          <div style="margin-top: 0.65rem; color: #cbd5e1; font-size: 0.98rem !important; line-height: 1.55 !important;">
+            <p style="color: #B8D4E3; font-weight: 600; margin-bottom: 0.2rem; font-size: 0.98rem !important; line-height: 1.55 !important;">Physics Wallah (PW Skills) — By Alakh Pandey</p>
+            <p style="color: rgba(246, 240, 216, 0.75); margin: 0; font-size: 0.98rem !important; line-height: 1.55 !important;">Associated with PwC, NSDC & AICTE</p>
+          </div>
+        </div>
+        <div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.85rem 0;">
+            <span style="background: #A8D0E6; color: #161A17; font-weight: 600; font-size: 0.85rem !important; padding: 0.35rem 0.85rem !important; border-radius: 999px; border: none; display: inline-block;">Excel</span>
+            <span style="background: #A8D0E6; color: #161A17; font-weight: 600; font-size: 0.85rem !important; padding: 0.35rem 0.85rem !important; border-radius: 999px; border: none; display: inline-block;">MySQL</span>
+            <span style="background: #A8D0E6; color: #161A17; font-weight: 600; font-size: 0.85rem !important; padding: 0.35rem 0.85rem !important; border-radius: 999px; border: none; display: inline-block;">Statistics</span>
+            <span style="background: #A8D0E6; color: #161A17; font-weight: 600; font-size: 0.85rem !important; padding: 0.35rem 0.85rem !important; border-radius: 999px; border: none; display: inline-block;">Power BI</span>
+            <span style="background: #A8D0E6; color: #161A17; font-weight: 600; font-size: 0.85rem !important; padding: 0.35rem 0.85rem !important; border-radius: 999px; border: none; display: inline-block;">Python</span>
+            <span style="background: #A8D0E6; color: #161A17; font-weight: 600; font-size: 0.85rem !important; padding: 0.35rem 0.85rem !important; border-radius: 999px; border: none; display: inline-block;">ETL</span>
+            <span style="background: #A8D0E6; color: #161A17; font-weight: 600; font-size: 0.85rem !important; padding: 0.35rem 0.85rem !important; border-radius: 999px; border: none; display: inline-block;">Data Warehouse</span>
+          </div>
+          <a href="https://pwskills.com/learn/certificate/8146b2e8-3be0-401f-8910-ece9f3e95615/?isCareerPath=true" target="_blank" rel="noopener noreferrer" class="cert-link" style="color: #F6F0D8 !important; font-size: 0.98rem !important; font-weight: 600 !important; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.3rem; transition: opacity 0.2s ease;">👁 View Certificate ↗</a>
+        </div>
+      </div>
+
+      <!-- Card 2 (Row 1, Center): Certificate Course in Advanced Excel (ITEC Kanpur, 2025) -->
+      <div class="cert-card" style="background: rgba(14, 17, 15, 0.58); backdrop-filter: blur(18px) saturate(135%); -webkit-backdrop-filter: blur(18px) saturate(135%); border: 1px solid rgba(246, 240, 216, 0.32); border-radius: 22px; padding: 1.75rem 1.9rem !important; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28); flex: 0 1 415px !important; max-width: 430px !important; min-height: 270px !important; display: flex; flex-direction: column; justify-content: space-between; gap: 1.1rem; text-align: left;">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem;">
+            <h3 style="color: #F6F0D8; font-size: 1.28rem !important; font-weight: 700; line-height: 1.35 !important; margin: 0;">Certificate Course in Advanced Excel</h3>
+            <span style="color: #F6F0D8; font-size: 1.12rem !important; font-weight: 600; white-space: nowrap;">2025</span>
+          </div>
+          <div style="margin-top: 0.65rem; color: #cbd5e1; font-size: 0.98rem !important; line-height: 1.55 !important;">
+            <p style="color: #F2A6B8; font-weight: 600; margin-bottom: 0.2rem; font-size: 0.98rem !important; line-height: 1.55 !important;">Information Technology Education Center (ITEC)</p>
+            <p style="color: rgba(246, 240, 216, 0.75); margin: 0; font-size: 0.98rem !important; line-height: 1.55 !important;">Passed with A+ Grade (2 Months)</p>
+          </div>
+        </div>
+        <div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.85rem 0;">
+            <span style="background: #F2A6B8; color: #161A17; font-weight: 600; font-size: 0.85rem !important; padding: 0.35rem 0.85rem !important; border-radius: 999px; border: none; display: inline-block;">A+ Grade</span>
+            <span style="background: #F2A6B8; color: #161A17; font-weight: 600; font-size: 0.85rem !important; padding: 0.35rem 0.85rem !important; border-radius: 999px; border: none; display: inline-block;">Pivot Tables</span>
+            <span style="background: #F2A6B8; color: #161A17; font-weight: 600; font-size: 0.85rem !important; padding: 0.35rem 0.85rem !important; border-radius: 999px; border: none; display: inline-block;">XLOOKUP</span>
+            <span style="background: #F2A6B8; color: #161A17; font-weight: 600; font-size: 0.85rem !important; padding: 0.35rem 0.85rem !important; border-radius: 999px; border: none; display: inline-block;">Data Modeling</span>
+            <span style="background: #F2A6B8; color: #161A17; font-weight: 600; font-size: 0.85rem !important; padding: 0.35rem 0.85rem !important; border-radius: 999px; border: none; display: inline-block;">Power Query</span>
+            <span style="background: #F2A6B8; color: #161A17; font-weight: 600; font-size: 0.85rem !important; padding: 0.35rem 0.85rem !important; border-radius: 999px; border: none; display: inline-block;">Advanced Excel Functions</span>
+          </div>
+          <a href="https://www.linkedin.com/in/tanishk-verma-03489731a/overlay/Certifications/827384449/treasury/?profileId=ACoAAFDuyGgBbBkcS2IuDEmN-jTFZ34JfvQug0o" target="_blank" rel="noopener noreferrer" class="cert-link" style="color: #F6F0D8 !important; font-size: 0.98rem !important; font-weight: 600 !important; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.3rem; transition: opacity 0.2s ease;">👁 View Certificate ↗</a>
+        </div>
+      </div>
+
+      <!-- Card 3 (Row 1, Right): O Level IT -->
+      <div class="cert-card" style="background: rgba(14, 17, 15, 0.58); backdrop-filter: blur(18px) saturate(135%); -webkit-backdrop-filter: blur(18px) saturate(135%); border: 1px solid rgba(246, 240, 216, 0.32); border-radius: 22px; padding: 1.75rem 1.9rem !important; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28); flex: 0 1 415px !important; max-width: 430px !important; min-height: 270px !important; display: flex; flex-direction: column; justify-content: space-between; gap: 1.1rem; text-align: left;">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem;">
+            <h3 style="color: #F6F0D8; font-size: 1.28rem !important; font-weight: 700; line-height: 1.35 !important; margin: 0;">O Level IT</h3>
+            <span style="color: #F6F0D8; font-size: 1.12rem !important; font-weight: 600; white-space: nowrap;">2025</span>
+          </div>
+          <div style="margin-top: 0.65rem; color: #cbd5e1; font-size: 0.98rem !important; line-height: 1.55 !important;">
+            <p style="color: #B8D4E3; font-weight: 600; margin-bottom: 0.2rem; font-size: 0.98rem !important; line-height: 1.55 !important;">NIELIT (National Institute of Electronics & IT)</p>
+            <p style="color: rgba(246, 240, 216, 0.75); margin: 0; font-size: 0.98rem !important; line-height: 1.55 !important;">Recognized by NCVET, Govt. of India</p>
+          </div>
+        </div>
+        <div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.85rem 0;">
+            <span style="background: #A8D0E6; color: #161A17; font-weight: 600; font-size: 0.85rem !important; padding: 0.35rem 0.85rem !important; border-radius: 999px; border: none; display: inline-block;">Govt. Certified</span>
+            <span style="background: #A8D0E6; color: #161A17; font-weight: 600; font-size: 0.85rem !important; padding: 0.35rem 0.85rem !important; border-radius: 999px; border: none; display: inline-block;">IT Tools</span>
+            <span style="background: #A8D0E6; color: #161A17; font-weight: 600; font-size: 0.85rem !important; padding: 0.35rem 0.85rem !important; border-radius: 999px; border: none; display: inline-block;">Web Design</span>
+            <span style="background: #A8D0E6; color: #161A17; font-weight: 600; font-size: 0.85rem !important; padding: 0.35rem 0.85rem !important; border-radius: 999px; border: none; display: inline-block;">Python</span>
+            <span style="background: #A8D0E6; color: #161A17; font-weight: 600; font-size: 0.85rem !important; padding: 0.35rem 0.85rem !important; border-radius: 999px; border: none; display: inline-block;">IoT</span>
+          </div>
+          <a href="https://www.linkedin.com/in/tanishk-verma-03489731a/overlay/Certifications/816103499/treasury/?profileId=ACoAAFDuyGgBbBkcS2IuDEmN-jTFZ34JfvQug0o" target="_blank" rel="noopener noreferrer" class="cert-link" style="color: #F6F0D8 !important; font-size: 0.98rem !important; font-weight: 600 !important; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.3rem; transition: opacity 0.2s ease;">👁 View Certificate ↗</a>
+        </div>
+      </div>
+
+      <!-- Card 4 (Row 2, Left): AI Powered Excel Master Class -->
+      <div class="cert-card" style="background: rgba(14, 17, 15, 0.58); backdrop-filter: blur(18px) saturate(135%); -webkit-backdrop-filter: blur(18px) saturate(135%); border: 1px solid rgba(246, 240, 216, 0.32); border-radius: 22px; padding: 1.75rem 1.9rem !important; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28); flex: 0 1 415px !important; max-width: 430px !important; min-height: 270px !important; display: flex; flex-direction: column; justify-content: space-between; gap: 1.1rem; text-align: left;">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem;">
+            <h3 style="color: #F6F0D8; font-size: 1.28rem !important; font-weight: 700; line-height: 1.35 !important; margin: 0;">AI Powered Excel Master Class</h3>
+            <span style="color: #F6F0D8; font-size: 1.12rem !important; font-weight: 600; white-space: nowrap;">2026</span>
+          </div>
+          <div style="margin-top: 0.65rem; color: #cbd5e1; font-size: 0.98rem !important; line-height: 1.55 !important;">
+            <p style="color: #B8D4E3; font-weight: 600; margin-bottom: 0.2rem; font-size: 0.98rem !important; line-height: 1.55 !important;">Executive Masterclass in AI for Excel</p>
+            <p style="color: rgba(246, 240, 216, 0.75); margin: 0; font-size: 0.98rem !important; line-height: 1.55 !important;">Advanced Analytics, Copilot Integration & Automation</p>
+          </div>
+        </div>
+        <div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.85rem 0;">
+            <span style="background: #A8D0E6; color: #161A17; font-weight: 600; font-size: 0.85rem !important; padding: 0.35rem 0.85rem !important; border-radius: 999px; border: none; display: inline-block;">Advanced Excel</span>
+            <span style="background: #A8D0E6; color: #161A17; font-weight: 600; font-size: 0.85rem !important; padding: 0.35rem 0.85rem !important; border-radius: 999px; border: none; display: inline-block;">Data Analysis</span>
+            <span style="background: #A8D0E6; color: #161A17; font-weight: 600; font-size: 0.85rem !important; padding: 0.35rem 0.85rem !important; border-radius: 999px; border: none; display: inline-block;">VBA & Macros</span>
+            <span style="background: #A8D0E6; color: #161A17; font-weight: 600; font-size: 0.85rem !important; padding: 0.35rem 0.85rem !important; border-radius: 999px; border: none; display: inline-block;">AI Tools</span>
+          </div>
+          <a href="https://www.linkedin.com/in/tanishk-verma-03489731a/overlay/Certifications/75558104/treasury/?profileId=ACoAAFDuyGgBbBkcS2IuDEmN-jTFZ34JfvQug0o" target="_blank" rel="noopener noreferrer" class="cert-link" style="color: #F6F0D8 !important; font-size: 0.98rem !important; font-weight: 600 !important; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.3rem; transition: opacity 0.2s ease;">👁 View Certificate ↗</a>
+        </div>
+      </div>
+
+      <!-- Card 5 (Row 2, Right): Power BI Workshop -->
+      <div class="cert-card" style="background: rgba(14, 17, 15, 0.58); backdrop-filter: blur(18px) saturate(135%); -webkit-backdrop-filter: blur(18px) saturate(135%); border: 1px solid rgba(246, 240, 216, 0.32); border-radius: 22px; padding: 1.75rem 1.9rem !important; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28); flex: 0 1 415px !important; max-width: 430px !important; min-height: 270px !important; display: flex; flex-direction: column; justify-content: space-between; gap: 1.1rem; text-align: left;">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem;">
+            <h3 style="color: #F6F0D8; font-size: 1.28rem !important; font-weight: 700; line-height: 1.35 !important; margin: 0;">Power BI Workshop</h3>
+            <span style="color: #F6F0D8; font-size: 1.12rem !important; font-weight: 600; white-space: nowrap;">2026</span>
+          </div>
+          <div style="margin-top: 0.65rem; color: #cbd5e1; font-size: 0.98rem !important; line-height: 1.55 !important;">
+            <p style="color: #F2A6B8; font-weight: 600; margin-bottom: 0.2rem; font-size: 0.98rem !important; line-height: 1.55 !important;">TeachT24 — End-to-End Business Intelligence & DAX</p>
+            <p style="color: rgba(246, 240, 216, 0.75); margin: 0; font-size: 0.98rem !important; line-height: 1.55 !important;">Interactive Visualizations, Star Schema & KPI Dashboards</p>
+          </div>
+        </div>
+        <div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.85rem 0;">
+            <span style="background: #F2A6B8; color: #161A17; font-weight: 600; font-size: 0.85rem !important; padding: 0.35rem 0.85rem !important; border-radius: 999px; border: none; display: inline-block;">Power BI</span>
+            <span style="background: #F2A6B8; color: #161A17; font-weight: 600; font-size: 0.85rem !important; padding: 0.35rem 0.85rem !important; border-radius: 999px; border: none; display: inline-block;">DAX Queries</span>
+            <span style="background: #F2A6B8; color: #161A17; font-weight: 600; font-size: 0.85rem !important; padding: 0.35rem 0.85rem !important; border-radius: 999px; border: none; display: inline-block;">Visualization</span>
+            <span style="background: #F2A6B8; color: #161A17; font-weight: 600; font-size: 0.85rem !important; padding: 0.35rem 0.85rem !important; border-radius: 999px; border: none; display: inline-block;">Reporting</span>
+          </div>
+          <a href="https://www.linkedin.com/in/tanishk-verma-03489731a/overlay/Certifications/2001178679/treasury/?profileId=ACoAAFDuyGgBbBkcS2IuDEmN-jTFZ34JfvQug0o" target="_blank" rel="noopener noreferrer" class="cert-link" style="color: #F6F0D8 !important; font-size: 0.98rem !important; font-weight: 600 !important; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.3rem; transition: opacity 0.2s ease;">👁 View Certificate ↗</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Transparent Projects Section (Same 209-Frame Background Scroll Animation) -->
+  <section id="projects" style="position: relative; z-index: 10; min-height: 100vh; padding: 6rem 4vw 5rem 4vw; background: transparent !important; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.2rem; scroll-margin-top: 4rem;">
+
+    <!-- Centered PROJECTS Header Pill -->
+    <div style="background: rgba(14, 17, 15, 0.58); backdrop-filter: blur(18px) saturate(135%); -webkit-backdrop-filter: blur(18px) saturate(135%); border: 1px solid rgba(246, 240, 216, 0.32); border-radius: 999px; padding: 0.55rem 2rem; color: #F6F0D8; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28);">
+      Projects
+    </div>
+
+    <!-- Spacious 3-Card Grid -->
+    <div id="projects-grid" style="display: flex !important; flex-wrap: wrap !important; justify-content: center !important; gap: 1.75rem !important; max-width: 1360px !important; width: 95% !important; margin: 0 auto !important;">
+
+      <!-- Project Card 1: CAMPUS360_VIEW -->
+      <div class="project-card" style="flex: 0 1 415px !important; max-width: 430px !important; min-height: 285px !important; padding: 1.75rem 1.9rem !important; border-radius: 24px !important; background: rgba(14, 17, 15, 0.62) !important; backdrop-filter: blur(18px) saturate(135%) !important; -webkit-backdrop-filter: blur(18px) saturate(135%) !important; border: 1px solid rgba(246, 240, 216, 0.35) !important; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.3) !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; gap: 1rem !important; text-align: left;">
+        <div>
+          <h3 style="font-size: 1.25rem !important; font-weight: 700 !important; line-height: 1.35 !important; color: #F6F0D8 !important; margin: 0 0 0.75rem 0;">CAMPUS360_VIEW: End-to-End Data Analytics Pipeline</h3>
+          <p style="font-size: 0.96rem !important; line-height: 1.55 !important; color: rgba(246, 240, 216, 0.9) !important; margin: 0;">Architected an automated cloud ELT pipeline ingesting campus operational data from Google Sheets into Snowflake via Fivetran, modeled with SQL views and visualized in an executive Power BI dashboard.</p>
+        </div>
+        <div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.85rem;">
+            <span style="background: #A8D0E6; color: #161A17; font-size: 0.84rem !important; font-weight: 600 !important; padding: 0.34rem 0.82rem !important; border-radius: 999px !important; display: inline-block;">Google Sheets</span>
+            <span style="background: #A8D0E6; color: #161A17; font-size: 0.84rem !important; font-weight: 600 !important; padding: 0.34rem 0.82rem !important; border-radius: 999px !important; display: inline-block;">Fivetran</span>
+            <span style="background: #A8D0E6; color: #161A17; font-size: 0.84rem !important; font-weight: 600 !important; padding: 0.34rem 0.82rem !important; border-radius: 999px !important; display: inline-block;">Snowflake</span>
+            <span style="background: #A8D0E6; color: #161A17; font-size: 0.84rem !important; font-weight: 600 !important; padding: 0.34rem 0.82rem !important; border-radius: 999px !important; display: inline-block;">SQL Views</span>
+            <span style="background: #A8D0E6; color: #161A17; font-size: 0.84rem !important; font-weight: 600 !important; padding: 0.34rem 0.82rem !important; border-radius: 999px !important; display: inline-block;">Power BI</span>
+          </div>
+          <div style="display: flex; gap: 1.4rem; align-items: center; margin-top: 0.35rem;">
+            <a href="https://github.com/vermatanishk8-dotcom/CAMPUS360-VIEW-END-TO--END-PROJECT-" target="_blank" rel="noopener noreferrer" style="color: #F6F0D8 !important; font-size: 0.96rem !important; font-weight: 600 !important; text-decoration: none;">GitHub Repo ↗</a>
+            <a href="https://whimsical-thought-65e.notion.site/CAMPUS360_VIEW-End-to-End-Data-Analytics-Pipeline-39b21632b631801e8e22c501888ee9e9" target="_blank" rel="noopener noreferrer" style="color: #A8D0E6 !important; font-size: 0.96rem !important; font-weight: 600 !important; text-decoration: none;">Live Case Study ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project Card 2: Retail Performance Insights Dashboard 2022 -->
+      <div class="project-card" style="flex: 0 1 415px !important; max-width: 430px !important; min-height: 285px !important; padding: 1.75rem 1.9rem !important; border-radius: 24px !important; background: rgba(14, 17, 15, 0.62) !important; backdrop-filter: blur(18px) saturate(135%) !important; -webkit-backdrop-filter: blur(18px) saturate(135%) !important; border: 1px solid rgba(246, 240, 216, 0.35) !important; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.3) !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; gap: 1rem !important; text-align: left;">
+        <div>
+          <h3 style="font-size: 1.25rem !important; font-weight: 700 !important; line-height: 1.35 !important; color: #F6F0D8 !important; margin: 0 0 0.75rem 0;">Retail Performance Insights Dashboard 2022</h3>
+          <p style="font-size: 0.96rem !important; line-height: 1.55 !important; color: rgba(246, 240, 216, 0.9) !important; margin: 0;">Cleaned and modeled annual FY 2022 e-commerce sales data in Advanced Excel using XLOOKUP, Pivot Tables, and dynamic slicers to analyze customer demographics, order channels, and monthly revenue growth.</p>
+        </div>
+        <div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.85rem;">
+            <span style="background: #F2A6B8; color: #161A17; font-size: 0.84rem !important; font-weight: 600 !important; padding: 0.34rem 0.82rem !important; border-radius: 999px !important; display: inline-block;">Advanced Excel</span>
+            <span style="background: #F2A6B8; color: #161A17; font-size: 0.84rem !important; font-weight: 600 !important; padding: 0.34rem 0.82rem !important; border-radius: 999px !important; display: inline-block;">Pivot Tables</span>
+            <span style="background: #F2A6B8; color: #161A17; font-size: 0.84rem !important; font-weight: 600 !important; padding: 0.34rem 0.82rem !important; border-radius: 999px !important; display: inline-block;">XLOOKUP</span>
+            <span style="background: #F2A6B8; color: #161A17; font-size: 0.84rem !important; font-weight: 600 !important; padding: 0.34rem 0.82rem !important; border-radius: 999px !important; display: inline-block;">KPI Modeling</span>
+          </div>
+          <div style="margin-top: 0.35rem;">
+            <a href="https://github.com/vermatanishk8-dotcom/Retail_Performance_Insights_Dashboard_fy_2022" target="_blank" rel="noopener noreferrer" style="color: #F6F0D8 !important; font-size: 0.96rem !important; font-weight: 600 !important; text-decoration: none;">GitHub Repo ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project Card 3: Python: Healthcare Data Cleaning and Preprocessing -->
+      <div class="project-card" style="flex: 0 1 415px !important; max-width: 430px !important; min-height: 285px !important; padding: 1.75rem 1.9rem !important; border-radius: 24px !important; background: rgba(14, 17, 15, 0.62) !important; backdrop-filter: blur(18px) saturate(135%) !important; -webkit-backdrop-filter: blur(18px) saturate(135%) !important; border: 1px solid rgba(246, 240, 216, 0.35) !important; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.3) !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; gap: 1rem !important; text-align: left;">
+        <div>
+          <h3 style="font-size: 1.25rem !important; font-weight: 700 !important; line-height: 1.35 !important; color: #F6F0D8 !important; margin: 0 0 0.75rem 0;">Python: Healthcare Data Cleaning and Preprocessing</h3>
+          <p style="font-size: 0.96rem !important; line-height: 1.55 !important; color: rgba(246, 240, 216, 0.9) !important; margin: 0;">Built a Python preprocessing and EDA pipeline using Pandas and NumPy to validate 5,101 raw healthcare records, filter invalid treatment cost entries, eliminate duplicates, and standardize schemas into 5,001 analysis-ready rows.</p>
+        </div>
+        <div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.85rem;">
+            <span style="background: #A8D0E6; color: #161A17; font-size: 0.84rem !important; font-weight: 600 !important; padding: 0.34rem 0.82rem !important; border-radius: 999px !important; display: inline-block;">Python</span>
+            <span style="background: #A8D0E6; color: #161A17; font-size: 0.84rem !important; font-weight: 600 !important; padding: 0.34rem 0.82rem !important; border-radius: 999px !important; display: inline-block;">Pandas</span>
+            <span style="background: #A8D0E6; color: #161A17; font-size: 0.84rem !important; font-weight: 600 !important; padding: 0.34rem 0.82rem !important; border-radius: 999px !important; display: inline-block;">NumPy</span>
+            <span style="background: #A8D0E6; color: #161A17; font-size: 0.84rem !important; font-weight: 600 !important; padding: 0.34rem 0.82rem !important; border-radius: 999px !important; display: inline-block;">Data Cleaning</span>
+            <span style="background: #A8D0E6; color: #161A17; font-size: 0.84rem !important; font-weight: 600 !important; padding: 0.34rem 0.82rem !important; border-radius: 999px !important; display: inline-block;">EDA</span>
+          </div>
+          <div style="margin-top: 0.35rem;">
+            <a href="https://github.com/vermatanishk8-dotcom/Python_Data_Cleaning_mini_project" target="_blank" rel="noopener noreferrer" style="color: #F6F0D8 !important; font-size: 0.96rem !important; font-weight: 600 !important; text-decoration: none;">GitHub Repo ↗</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Transparent Get In Touch Section (Same 209-Frame Background Scroll Animation) -->
+  <section id="contact" style="position: relative; z-index: 10; min-height: 85vh; padding: 6rem 4vw 4rem 4vw; background: transparent !important; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; scroll-margin-top: 4rem;">
+
+    <!-- Centered GET IN TOUCH Header Pill -->
+    <div style="background: rgba(14, 17, 15, 0.58); backdrop-filter: blur(18px) saturate(135%); -webkit-backdrop-filter: blur(18px) saturate(135%); border: 1px solid rgba(246, 240, 216, 0.32); border-radius: 999px; padding: 0.55rem 2rem; color: #F6F0D8; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28);">
+      Get In Touch
+    </div>
+
+    <!-- Smoked Translucent Glass Contact Card -->
+    <div style="max-width: 780px; width: 94%; padding: 2.4rem 2.6rem; border-radius: 28px; background: rgba(14, 17, 15, 0.62) !important; backdrop-filter: blur(18px) saturate(135%) !important; -webkit-backdrop-filter: blur(18px) saturate(135%) !important; border: 1px solid rgba(246, 240, 216, 0.35) !important; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.3) !important; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1.4rem;">
+      <h2 style="font-size: 1.55rem; font-weight: 700; color: #F6F0D8; margin: 0;">Let’s Turn Raw Data Into Business Decisions</h2>
+      <p style="font-size: 1.02rem; line-height: 1.6; color: rgba(246, 240, 216, 0.92); max-width: 640px; margin: 0;">Open to Data Analyst, Associate Data Analyst, MIS Executive, and Business Intelligence roles. Reach out directly for hiring opportunities, analytics projects, or dashboard collaborations.</p>
+      <p style="font-size: 0.92rem; font-weight: 500; color: #A8D0E6; margin: 0;">Kanpur, Uttar Pradesh, India • Open to Relocation</p>
+
+      <!-- Action Buttons & Profile Links Row -->
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 0.4rem;">
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=vermatanishk8@gmail.com" target="_blank" rel="noopener noreferrer" style="background: #A8D0E6; color: #161A17; font-size: 0.92rem; font-weight: 700; padding: 0.65rem 1.35rem; border-radius: 999px; text-decoration: none;">vermatanishk8@gmail.com ↗</a>
+        <button type="button" onclick="navigator.clipboard.writeText('vermatanishk8@gmail.com'); this.innerText='Copied!'; setTimeout(() => this.innerText='Copy Email', 2000);" style="background: rgba(246, 240, 216, 0.14); color: #F6F0D8; border: 1px solid rgba(246, 240, 216, 0.4); font-size: 0.92rem; font-weight: 600; padding: 0.65rem 1.25rem; border-radius: 999px; cursor: pointer;">Copy Email</button>
+        <a href="https://www.linkedin.com/in/tanishk-verma-03489731a" target="_blank" rel="noopener noreferrer" style="background: #F2A6B8; color: #161A17; font-size: 0.92rem; font-weight: 700; padding: 0.65rem 1.35rem; border-radius: 999px; text-decoration: none;">LinkedIn ↗</a>
+        <a href="https://github.com/vermatanishk8-dotcom" target="_blank" rel="noopener noreferrer" style="background: rgba(246, 240, 216, 0.14); color: #F6F0D8; border: 1px solid rgba(246, 240, 216, 0.4); font-size: 0.92rem; font-weight: 600; padding: 0.65rem 1.35rem; border-radius: 999px; text-decoration: none;">GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+
+    const frameCount = 209;
+    const currentFrame = index => `./video_frames_30fps/frame_${String(index).padStart(4, '0')}.png`;
+
+    const images = [];
+    const loaded = [];
+
+    // Preload all 209 sequential frames
+    for (let i = 1; i <= frameCount; i++) {
+      const img = new Image();
+      img.src = currentFrame(i);
+      img.onload = () => {
+        loaded[i - 1] = true;
+        if (i === 1) {
+          render(0);
+        }
+      };
+      images.push(img);
+    }
+
+    function render(frameIndex) {
+      let img = images[frameIndex];
+      if (!img || !img.complete || img.naturalWidth === 0) {
+        // Nearest loaded frame fallback to prevent blank flashing
+        for (let offset = 1; offset < frameCount; offset++) {
+          if (frameIndex - offset >= 0 && loaded[frameIndex - offset]) {
+            img = images[frameIndex - offset];
+            break;
+          }
+          if (frameIndex + offset < frameCount && loaded[frameIndex + offset]) {
+            img = images[frameIndex + offset];
+            break;
+          }
+        }
+      }
+      if (!img || !img.complete || img.naturalWidth === 0) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      const targetW = Math.round(window.innerWidth * dpr);
+      const targetH = Math.round(window.innerHeight * dpr);
+
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
+
+      // Exact cover scale with zero extra zoom
+      const imgW = img.naturalWidth || img.width || 1280;
+      const imgH = img.naturalHeight || img.height || 720;
+      const scale = Math.max(canvas.width / imgW, canvas.height / imgH);
+      const drawWidth = imgW * scale;
+      const drawHeight = imgH * scale;
+
+      // Center horizontally and lock strictly to top edge (drawY = 0)
+      const drawX = (canvas.width - drawWidth) / 2;
+      const drawY = 0;
+
+      ctx.fillStyle = '#555B53';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, drawX, drawY, drawWidth, drawHeight);
+    }
+
+    let targetFraction = 0;
+    let currentFraction = 0;
+
+    function onScroll() {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      targetFraction = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    }
+
+    function update() {
+      // Smooth 60fps momentum interpolation
+      currentFraction += (targetFraction - currentFraction) * 0.15;
+      if (Math.abs(targetFraction - currentFraction) < 0.0001) {
+        currentFraction = targetFraction;
+      }
+
+      const frameIndex = Math.min(208, Math.floor(currentFraction * 209));
+      render(frameIndex);
+
+      requestAnimationFrame(update);
+    }
+
+    // Active Navigation Highlight
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sectionIds = ['home', 'about', 'skills', 'certifications', 'projects', 'contact'];
+    let isManualScrolling = false;
+    let manualScrollTimer = null;
+
+    function setActiveLink(sectionId) {
+      navLinks.forEach(link => {
+        if (link.getAttribute('href') === `#${sectionId}`) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+    }
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        const targetId = (link.getAttribute('href') || '').replace('#', '');
+        isManualScrolling = true;
+        if (manualScrollTimer) clearTimeout(manualScrollTimer);
+        if (targetId) setActiveLink(targetId);
+        manualScrollTimer = setTimeout(() => {
+          isManualScrolling = false;
+          updateActiveNav();
+        }, 750);
+      });
+    });
+
+    function updateActiveNav() {
+      if (isManualScrolling) return;
+
+      if (window.scrollY < 100) {
+        setActiveLink('home');
+        return;
+      }
+
+      const aboutCardEl = document.querySelector('.about-card');
+      if (aboutCardEl) {
+        const aboutCardRect = aboutCardEl.getBoundingClientRect();
+        if (aboutCardRect.top <= 240 && aboutCardRect.bottom >= 160) {
+          setActiveLink('about');
+          return;
+        }
+      }
+
+      const windowH = window.innerHeight;
+      const contactEl = document.getElementById('contact');
+      let currentSection = 'home';
+
+      if (contactEl && windowH + window.scrollY >= document.documentElement.scrollHeight - 20) {
+        currentSection = 'contact';
+      } else {
+        const threshold = windowH * 0.35;
+        sectionIds.forEach(id => {
+          const el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= threshold) {
+            currentSection = id;
+          }
+        });
+      }
+
+      setActiveLink(currentSection);
+    }
+
+    const projectsObserverEl = document.getElementById('projects');
+    const contactObserverEl = document.getElementById('contact');
+    if ('IntersectionObserver' in window) {
+      const sectionObserver = new IntersectionObserver(() => {
+        updateActiveNav();
+      }, { threshold: [0.15, 0.45] });
+      if (projectsObserverEl) sectionObserver.observe(projectsObserverEl);
+      if (contactObserverEl) sectionObserver.observe(contactObserverEl);
+    }
+
+    window.addEventListener('resize', () => {
+      onScroll();
+      render(Math.min(208, Math.floor(currentFraction * 209)));
+      updateActiveNav();
+    });
+
+    window.addEventListener('scroll', () => {
+      onScroll();
+      updateActiveNav();
+    }, { passive: true });
+
+    onScroll();
+    updateActiveNav();
+    requestAnimationFrame(update);
+  </script>
+</body>
+</html>
