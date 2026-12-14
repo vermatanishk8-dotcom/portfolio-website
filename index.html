@@ -255,6 +255,120 @@
   font-size: 0.56rem !important;
   letter-spacing: 0.04em !important;
 }
+
+    /* Global Overflow Protection */
+html, body {
+  overflow-x: hidden;
+}
+
+/* 1. DESKTOP VIEW (Laptop & Monitor: 769px and above) */
+@media (min-width: 769px) {
+  .navbar {
+    top: 0.85rem !important;
+    right: 1.1rem !important;
+    left: auto !important;
+    transform: none !important;
+  }
+  .nav-links {
+    gap: 0.65rem !important;
+    padding: 0.36rem 0.9rem !important;
+  }
+  .nav-link {
+    font-size: 0.56rem !important;
+    letter-spacing: 0.04em !important;
+  }
+  .about-card,
+  #skills,
+  #certificates,
+  #projects-grid,
+  #contact > div:last-child {
+    zoom: 0.82;
+  }
+}
+
+/* 2. MOBILE VIEW (Phones & Small Tablets: 768px and below) */
+@media (max-width: 768px) {
+  .navbar {
+    top: 10px !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    width: max-content !important;
+    max-width: 95vw !important;
+  }
+  .nav-links {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 4px 8px !important;
+    padding: 6px 10px !important;
+    border-radius: 16px !important;
+  }
+  .nav-link {
+    font-size: 8.5px !important;
+    letter-spacing: 0.03em !important;
+  }
+
+  .hero-left {
+    left: 6vw !important;
+    top: 18% !important;
+    transform: none !important;
+  }
+  .name-line {
+    font-size: 2.1rem !important;
+  }
+  .hero-right {
+    left: 6vw !important;
+    right: 6vw !important;
+    top: auto !important;
+    bottom: 7% !important;
+    transform: none !important;
+    max-width: 88vw !important;
+  }
+  .role-top {
+    font-size: 1.35rem !important;
+  }
+  .role-bottom {
+    font-size: 1.65rem !important;
+  }
+
+  #about,
+  #certifications,
+  #projects,
+  #contact {
+    padding: 4.5rem 1rem 3rem 1rem !important;
+    min-height: auto !important;
+  }
+
+  .about-card,
+  #skills,
+  #certificates,
+  #projects-grid,
+  #contact > div:last-child {
+    zoom: 1;
+  }
+
+  .about-card,
+  #contact > div:last-child {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 1.35rem 1.2rem !important;
+    border-radius: 18px !important;
+  }
+
+  .skill-card {
+    width: 92px !important;
+    height: 88px !important;
+    padding: 0.75rem 0.5rem !important;
+  }
+
+  .cert-card,
+  .project-card {
+    flex: 1 1 100% !important;
+    max-width: 100% !important;
+    min-height: auto !important;
+    padding: 1.2rem !important;
+  }
+}
   </style>
 </head>
 <body>
