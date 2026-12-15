@@ -243,6 +243,67 @@
         max-width: 80vw;
       }
     }
+
+
+@media (max-width: 768px) {
+      .navbar {
+        top: 10px !important;
+        left: 50% !important;
+        right: auto !important;
+        transform: translateX(-50%) !important;
+        width: max-content !important;
+        max-width: 96vw !important;
+      }
+      .nav-links {
+        gap: 6px !important;
+        padding: 5px 10px !important;
+      }
+      .nav-link {
+        font-size: 8.5px !important;
+      }
+      .hero-section::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 52%;
+        background: linear-gradient(to top, rgba(14, 17, 15, 0.8) 0%, rgba(14, 17, 15, 0.38) 62%, transparent 100%);
+        z-index: 15;
+        pointer-events: none;
+      }
+      .hero-left {
+        left: 6vw !important;
+        top: auto !important;
+        bottom: 31% !important;
+        transform: none !important;
+      }
+      .intro-line {
+        font-size: 0.85rem !important;
+        margin-bottom: 0.15rem !important;
+      }
+      .name-line {
+        font-size: 1.75rem !important;
+        line-height: 1.05 !important;
+      }
+      .hero-right {
+        left: 6vw !important;
+        right: 6vw !important;
+        top: auto !important;
+        bottom: 18% !important;
+        transform: none !important;
+        max-width: 88vw !important;
+      }
+      .role-top {
+        font-size: 1.15rem !important;
+        line-height: 1.15 !important;
+      }
+      .role-bottom {
+        font-size: 1.4rem !important;
+        margin-top: 0.1rem !important;
+      }
+    }
+
   </style>
 </head>
 <body>
