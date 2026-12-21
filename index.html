@@ -312,7 +312,80 @@
         text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95), 0 1px 3px rgba(0, 0, 0, 0.95) !important;
       }
     }
-  
+
+/* Desktop-Only Hero Text Formatting (Crisp Style) */
+@media (min-width: 769px) {
+  .hero-left {
+    left: 5vw !important;
+    top: 58% !important;
+    transform: translateY(-50%) !important;
+    text-align: left !important;
+  }
+
+  .hero-left .intro-line {
+    color: #E1937D !important;
+    font-size: clamp(1.25rem, 1.9vw, 1.95rem) !important;
+    font-weight: 700 !important;
+    margin-bottom: 0.35rem !important;
+    letter-spacing: -0.01em !important;
+    text-shadow: none !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .hero-left .name-line {
+    color: #B8D4E3 !important;
+    font-size: clamp(3rem, 5vw, 5.1rem) !important;
+    font-weight: 800 !important;
+    line-height: 1.02 !important;
+    letter-spacing: -0.025em !important;
+    text-shadow: none !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .hero-right {
+    left: auto !important;
+    right: 4.5vw !important;
+    top: auto !important;
+    bottom: 7vh !important;
+    transform: none !important;
+    max-width: none !important;
+    text-align: right !important;
+  }
+
+  .hero-right .mobile-br {
+    display: none !important;
+  }
+
+  .hero-right .role-top {
+    color: #B8D4E3 !important;
+    font-size: clamp(1.25rem, 1.9vw, 1.95rem) !important;
+    font-weight: 700 !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.01em !important;
+    white-space: nowrap !important;
+    text-shadow: none !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .hero-right .role-bottom {
+    color: #F6F0D8 !important;
+    font-size: clamp(2.4rem, 3.8vw, 3.85rem) !important;
+    font-weight: 800 !important;
+    line-height: 1.02 !important;
+    letter-spacing: 0.01em !important;
+    text-transform: uppercase !important;
+    margin-top: 0.12rem !important;
+    white-space: nowrap !important;
+    text-shadow: none !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+    
   </style>
 </head>
 <body>
