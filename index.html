@@ -314,6 +314,79 @@
     }
 
 
+
+    /* Desktop-Only Crisp Hero Typography */
+@media (min-width: 769px) {
+  .hero-left {
+    left: 5.5vw !important;
+    top: 45% !important;
+    transform: translateY(-50%) !important;
+    text-align: left !important;
+  }
+
+  .hero-left .intro-line {
+    color: #E1937D !important;
+    font-size: clamp(1.3rem, 1.85vw, 1.9rem) !important;
+    font-weight: 700 !important;
+    margin-bottom: 0.3rem !important;
+    letter-spacing: -0.01em !important;
+    text-shadow: none !important;
+  }
+
+  .hero-left .name-line {
+    font-size: clamp(3.3rem, 5.4vw, 5.5rem) !important;
+    font-weight: 800 !important;
+    line-height: 0.98 !important;
+    letter-spacing: -0.03em !important;
+    text-shadow: none !important;
+  }
+
+  .hero-left .name-line:nth-child(2) {
+    color: #B8D4E3 !important;
+  }
+
+  .hero-left .name-line:nth-child(3) {
+    color: #FFFFFF !important;
+  }
+
+  .hero-right {
+    left: auto !important;
+    right: 4vw !important;
+    top: auto !important;
+    bottom: 5vh !important;
+    transform: none !important;
+    max-width: none !important;
+    text-align: right !important;
+  }
+
+  .hero-right .mobile-br {
+    display: none !important;
+  }
+
+  .hero-right .role-top {
+    color: #B8D4E3 !important;
+    font-size: clamp(1.05rem, 1.5vw, 1.55rem) !important;
+    font-weight: 700 !important;
+    line-height: 1.15 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    white-space: nowrap !important;
+    text-shadow: none !important;
+  }
+
+  .hero-right .role-bottom {
+    color: #FFFFFF !important;
+    font-size: clamp(2.8rem, 4.6vw, 4.7rem) !important;
+    font-weight: 800 !important;
+    line-height: 0.98 !important;
+    letter-spacing: 0.01em !important;
+    text-transform: uppercase !important;
+    margin-top: 0.15rem !important;
+    white-space: nowrap !important;
+    text-shadow: none !important;
+  }
+}
+
     
   </style>
 </head>
@@ -345,11 +418,12 @@
     </div>
 
     <!-- Right-Side Stacked Role Title Block -->
-      <div class="hero-right">
-      <span class="role-top">Data Analytics &<br>Business</span>
+    <div class="hero-right">
+      <span class="role-top">Data Analytics &amp;<br class="mobile-br"> Business</span>
       <span class="role-bottom">Intelligence</span>
     </div>
   </section>
+
 
   <!-- Transparent About & Skills Section (Same 209-Frame Background Scroll Animation) -->
   <section id="about" style="position: relative; z-index: 10; min-height: 100vh; padding: 5.5rem 4vw 4.5rem 4vw; scroll-margin-top: 5.5rem !important; background: transparent !important; display: flex; flex-direction: column; align-items: center; justify-content: center;">
